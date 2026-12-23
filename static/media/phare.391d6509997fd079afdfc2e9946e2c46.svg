@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Affiche du Petit Phare : un petit phare projette un faisceau ambre sur la mer au crépuscule">
+  <rect width="400" height="600" fill="#e0a043"/>
+  <g fill="#efe3cb">
+    <circle cx="54" cy="62" r="2"/><circle cx="128" cy="42" r="1.4"/><circle cx="206" cy="88" r="1.8"/><circle cx="258" cy="50" r="1.4"/><circle cx="356" cy="96" r="2"/><circle cx="28" cy="148" r="1.4"/>
+  </g>
+  <g fill="#efe3cb" opacity=".5">
+    <rect x="26" y="108" width="94" height="12" rx="6"/>
+    <rect x="60" y="124" width="44" height="9" rx="4.5"/>
+    <rect x="200" y="70" width="66" height="10" rx="5"/>
+    <rect x="322" y="152" width="62" height="10" rx="5"/>
+  </g>
+  <g fill="none" stroke="#17130f" stroke-width="2.4" stroke-linecap="round">
+    <path d="M84 152q8-8 16 0q8-8 16 0"/>
+    <path d="M142 122q6-6 12 0q6-6 12 0"/>
+  </g>
+  <polygon points="301,268 0,186 0,356" fill="#efe3cb" opacity=".5"/>
+  <polygon points="301,268 0,236 0,300" fill="#f7eedb" opacity=".5"/>
+  <path d="M0 388C50 380 90 394 150 386S260 378 320 388S380 384 400 382V600H0Z" fill="#17130f"/>
+  <g fill="none" stroke="#a8432b" stroke-width="4" stroke-linecap="round" opacity=".85">
+    <path d="M0 432C70 422 150 440 230 430S350 436 400 428"/>
+    <path d="M0 560C70 546 140 566 220 554S340 552 400 560"/>
+  </g>
+  <g fill="none" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round" opacity=".6">
+    <path d="M36 458q14-8 28 0"/><path d="M186 470q14-8 28 0"/><path d="M336 512q14-8 28 0"/><path d="M84 584q14-8 28 0"/><path d="M262 592q14-8 28 0"/>
+  </g>
+  <path d="M226 474C244 442 340 440 378 474 384 488 352 500 300 500S218 490 226 474Z" fill="#17130f"/>
+  <path d="M240 468C260 448 330 446 362 468" fill="none" stroke="#a8432b" stroke-width="3" opacity=".8"/>
+  <polygon points="288,464 314,464 308,302 294,302" fill="#efe3cb"/>
+  <polygon points="305,464 314,464 308,302 305,302" fill="#d8c7a9"/>
+  <polygon points="290,398 312,398 311,372 291,372" fill="#a8432b"/>
+  <rect x="296" y="444" width="9" height="20" rx="4.5" fill="#17130f"/>
+  <rect x="298" y="336" width="5" height="8" rx="2.5" fill="#17130f"/>
+  <rect x="286" y="292" width="30" height="9" rx="2" fill="#17130f"/>
+  <circle cx="301" cy="280" r="24" fill="#f7eedb" opacity=".3"/>
+  <rect x="292" y="268" width="18" height="24" rx="3" fill="#f6e8c9"/>
+  <path d="M298 268V292M304 268V292" stroke="#17130f" stroke-width="1.4"/>
+  <path d="M289 268Q301 244 313 268Z" fill="#a8432b"/>
+  <rect x="300" y="238" width="2" height="10" fill="#17130f"/>
+  <circle cx="301" cy="236" r="3" fill="#17130f"/>
+  <path d="M68 480Q96 494 128 480L120 468H76Z" fill="#17130f"/>
+  <circle cx="100" cy="457" r="4.5" fill="#efe3cb"/>
+  <rect x="95" y="462" width="10" height="8" rx="3" fill="#efe3cb"/>
+  <path d="M112 464L130 446" stroke="#17130f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M196 494q14-8 28 0M330 500q14-8 28 0M52 504q12-7 24 0" fill="none" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+</svg>

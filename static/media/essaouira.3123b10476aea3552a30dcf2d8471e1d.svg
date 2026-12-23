@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Affiche de L’Été à Essaouira : les remparts blancs et une voile de planche à voile sur la mer">
+  <rect width="400" height="600" fill="#e0a043"/>
+  <circle cx="112" cy="178" r="112" fill="#efe3cb" opacity=".18"/>
+  <circle cx="112" cy="178" r="82" fill="#efe3cb"/>
+  <g fill="none" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round">
+    <path d="M168 96q8-8 16 0q8-8 16 0"/>
+    <path d="M206 132q6-6 12 0q6-6 12 0"/>
+    <path d="M44 108q6-6 12 0q6-6 12 0"/>
+  </g>
+  <g fill="#efe3cb">
+    <rect x="240" y="150" width="20" height="18"/><rect x="270" y="150" width="20" height="18"/><rect x="300" y="150" width="20" height="18"/><rect x="330" y="150" width="20" height="18"/><rect x="360" y="150" width="20" height="18"/>
+    <rect x="240" y="164" width="160" height="218"/>
+  </g>
+  <rect x="386" y="164" width="14" height="218" fill="#d8c7a9"/>
+  <g fill="#17130f" opacity=".82">
+    <path d="M276 274v-22a11 11 0 0 1 22 0v22z"/>
+    <path d="M322 300v-24a11 11 0 0 1 22 0v24z"/>
+    <path d="M276 330v-22a11 11 0 0 1 22 0v22z"/>
+    <path d="M322 356v-22a11 11 0 0 1 22 0v22z"/>
+  </g>
+  <path d="M314 382v-42a15 15 0 0 1 30 0v42z" fill="#17130f"/>
+  <rect x="240" y="368" width="160" height="14" fill="#d8c7a9"/>
+  <g>
+    <rect x="212" y="334" width="40" height="8" rx="4" fill="#8a3622"/>
+    <circle cx="244" cy="348" r="6.5" fill="#17130f"/>
+    <rect x="220" y="354" width="32" height="7" rx="3.5" fill="#8a3622"/>
+    <circle cx="246" cy="366" r="5.5" fill="#17130f"/>
+  </g>
+  <rect y="382" width="400" height="218" fill="#17130f"/>
+  <g fill="#efe3cb" opacity=".55">
+    <rect x="86" y="392" width="52" height="3" rx="1.5"/>
+    <rect x="96" y="404" width="32" height="3" rx="1.5"/>
+    <rect x="80" y="418" width="64" height="4" rx="2" opacity=".6"/>
+    <rect x="98" y="434" width="28" height="3" rx="1.5"/>
+  </g>
+  <g fill="none" stroke="#a8432b" stroke-width="4" stroke-linecap="round" opacity=".85">
+    <path d="M0 412C60 404 130 420 200 410S330 414 400 406"/>
+    <path d="M0 566C70 552 140 572 220 560S340 558 400 566"/>
+  </g>
+  <g fill="none" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round" opacity=".6">
+    <path d="M196 450q14-8 28 0"/><path d="M310 470q14-8 28 0"/><path d="M330 530q14-8 28 0"/><path d="M200 538q14-8 28 0"/><path d="M36 532q12-7 24 0"/>
+  </g>
+  <defs><clipPath id="sail-ess"><path d="M126 240L56 462H126Z"/></clipPath></defs>
+  <path d="M126 240L56 462H126Z" fill="#efe3cb"/>
+  <g clip-path="url(#sail-ess)" fill="#a8432b">
+    <rect x="40" y="292" width="100" height="22"/>
+    <rect x="40" y="352" width="100" height="20"/>
+    <rect x="40" y="412" width="100" height="20"/>
+  </g>
+  <path d="M128 234V470M56 462H130" fill="none" stroke="#17130f" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#17130f">
+    <circle cx="112" cy="436" r="5"/>
+    <rect x="105" y="441" width="14" height="24" rx="6"/>
+    <path d="M117 447L128 444" stroke="#17130f" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-5 96 478)">
+    <ellipse cx="96" cy="478" rx="62" ry="8" fill="#a8432b"/>
+    <ellipse cx="96" cy="477" rx="38" ry="2" fill="#efe3cb" opacity=".8"/>
+  </g>
+  <path d="M22 494h34M12 506h22" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+  <rect x="0" y="578" width="400" height="22" fill="#2a1c12"/>
+</svg>
