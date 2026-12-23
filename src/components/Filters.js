@@ -5,6 +5,11 @@ const QUICK = [
   { label: '20h à 22h', from: '20:00', to: '22:00' },
 ];
 
+// Time choices every 30 minutes: 00:00, 00:30 ... 23:30
+const TIMES = Array.from({ length: 48 }, (_, i) =>
+  `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`
+);
+
 export default function Filters({ filters, setFilters, categories, count, onReset }) {
   const { q, category, max, from, to } = filters;
   // Change one or more filter values
@@ -37,8 +42,14 @@ export default function Filters({ filters, setFilters, categories, count, onRese
       <div className="field f-horaire">
         <span className="flabel">Horaire (de, à)</span>
         <div className="two">
-          <input type="time" aria-label="De" value={from} onChange={(e) => change({ from: e.target.value })} />
-          <input type="time" aria-label="À" value={to} onChange={(e) => change({ to: e.target.value })} />
+          <select aria-label="De" value={from} onChange={(e) => change({ from: e.target.value })} style={{ flex: 1 }}>
+            <option value="">De</option>
+            {TIMES.map((t) => <option key={t}>{t}</option>)}
+          </select>
+          <select aria-label="À" value={to} onChange={(e) => change({ to: e.target.value })} style={{ flex: 1 }}>
+            <option value="">À</option>
+            {TIMES.map((t) => <option key={t}>{t}</option>)}
+          </select>
         </div>
       </div>
 
