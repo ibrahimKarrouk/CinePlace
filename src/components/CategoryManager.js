@@ -1,4 +1,4 @@
-// الملف المسؤول عن تسيير الفئات من طرف الأدمن (إضافة، تعديل، حذف)
+// This file handles category management by the admin (add, edit, delete)
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addCategory, renameCategory, deleteCategory } from '../features/categories/categoriesSlice';
@@ -9,10 +9,10 @@ export default function CategoryManager() {
   const films = useSelector((state) => state.films);
   const dispatch = useDispatch();
   const [name, setName] = useState('');
-  const [oldName, setOldName] = useState(null); // الفئة التي يتم تعديلها
+  const [oldName, setOldName] = useState(null); // the category being edited
   const [message, setMessage] = useState('');
 
-  // إضافة أو تعديل فئة
+  // Add or edit a category
   const save = (e) => {
     e.preventDefault();
     const value = name.trim();
@@ -22,7 +22,7 @@ export default function CategoryManager() {
     }
     if (oldName) {
       dispatch(renameCategory({ oldName, newName: value }));
-      // تغيير اسم الفئة في الأفلام أيضاً
+      // Also rename the category in the films
       films.filter((f) => f.category === oldName)
         .forEach((f) => dispatch(updateFilm({ id: f.id, category: value })));
     } else {
@@ -33,7 +33,7 @@ export default function CategoryManager() {
     setMessage('Catégorie enregistrée.');
   };
 
-  // لا يمكن حذف فئة فيها أفلام
+  // A category that contains films cannot be deleted
   const remove = (category) => {
     if (films.some((f) => f.category === category)) {
       setMessage('Impossible : des films utilisent cette catégorie.');

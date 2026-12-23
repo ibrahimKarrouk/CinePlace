@@ -1,4 +1,4 @@
-// الملف المسؤول عن الهيكل العام: شريط التنقل + الصفحات
+// This file handles the global layout: navigation bar + pages
 import Navbar from './components/Navbar';
 import AppRoutes from './routes/AppRoutes';
 

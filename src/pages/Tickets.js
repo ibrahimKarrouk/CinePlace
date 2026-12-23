@@ -1,4 +1,4 @@
-// صفحة "تذاكري": كل مستخدم يرى حجوزاته فقط
+// "My tickets" page: each user only sees their own bookings
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import Ticket from '../components/Ticket';

@@ -1,82 +1,116 @@
-# CinéPlace, réservation de billets de cinéma
+# CinéPlace
 
-Application React + Redux Toolkit + React Router pour choisir un film, une séance et des places.
-Module M204, Développer en FrontEnd (2026/2027).
+Application de réservation de billets de cinéma : choisir un film, une séance et des places, puis recevoir un billet avec QR code.
+
+Projet du module M204, Développer en FrontEnd (OFPPT, 2026/2027).
 
 ## Fonctionnalités
-- Authentification : connexion, inscription, mot de passe oublié (simulation)
-- Recherche et filtres : nom, catégorie, prix maximum, horaire
-- Choix des places, places réservées visibles par les autres comptes
-- Billet avec QR code
-- Trois systèmes CRUD : **films**, **catégories** (admin) et **réservations** (utilisateur)
+
+- Connexion, inscription et mot de passe oublié (simulé)
+- Recherche par nom et filtres par catégorie, prix et horaire
+- Plan de salle : les places déjà réservées sont bloquées
+- Billets avec QR code, modification et annulation
+- Administration des films (avec affiche) et des catégories
+
+## Technologies
+
+React 18, Redux Toolkit, React Router 6, qrcode.react, Create React App.
 
 ## Installation
+
 ```bash
 npm install
 npm start
 ```
-Ouvrir http://localhost:3000
+
+L’application s’ouvre sur http://localhost:3000.
 
 ## Comptes de démonstration
+
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
-| Client 1 | client1@cine.ma | 1111 |
-| Client 2 | client2@cine.ma | 2222 |
-| Admin | admin@cine.ma | admin123 |
+| Client | client1@cine.ma | 1111 |
+| Client | client2@cine.ma | 2222 |
+| Administrateur | admin@cine.ma | admin123 |
 
 ## Structure
+
 ```
 src/
-  app/         store Redux et sauvegarde (localStorage)
-  features/    slices : auth, films, categories, bookings
-  components/  éléments réutilisables
-  pages/       une page par route
-  routes/      routage et protection de la page admin
-  styles/      CSS
-  utils/       affiches des films
-  images/      affiches SVG
+├── app/          store Redux
+├── features/     slices : auth, films, categories, bookings
+├── components/   composants réutilisables
+├── pages/        pages de l’application
+├── routes/       routage et protection de l’administration
+├── styles/       CSS
+├── utils/        affiches et redimensionnement d’image
+└── images/       affiches par défaut
 ```
 
-## Déploiement sur GitHub Pages
+## Déploiement
+
 ```bash
 npm run deploy
 ```
-Puis, dans le dépôt GitHub : Settings, Pages, branche `gh-pages`.
 
 ## Limites
-Pas de serveur : les données restent dans le navigateur, et l'authentification n'est pas sécurisée.
 
-## Screenshots
+Application sans serveur : les données sont enregistrées dans le navigateur et l’authentification n’est pas sécurisée.
 
-### Connexion
+## Captures d’écran
+
+### Authentification
+
+**Connexion**
+
 ![Connexion](screenshots/01-login.png)
 
-### Erreur de connexion
+**Erreur de connexion**
+
 ![Erreur de connexion](screenshots/02-login-erreur.png)
 
-### Inscription
+**Inscription**
+
 ![Inscription](screenshots/03-inscription.png)
 
-### Mot de passe oublié
+**Mot de passe oublié**
+
 ![Mot de passe oublié](screenshots/04-mot-de-passe-oublie.png)
 
-### Accueil
+### Films
+
+**Accueil**
+
 ![Accueil](screenshots/05-accueil.png)
 
-### Filtre par horaire (20h à 22h)
-![Filtre par horaire (20h à 22h)](screenshots/06-filtres.png)
+**Filtre par horaire**
 
-### Choix des places
+![Filtre par horaire](screenshots/06-filtres.png)
+
+**Manuel d’utilisation**
+
+![Manuel d’utilisation](screenshots/10-a-propos.png)
+
+### Réservation
+
+**Choix des places**
+
 ![Choix des places](screenshots/07-choix-places.png)
 
-### Mes billets avec QR code
-![Mes billets avec QR code](screenshots/08-mes-billets.png)
+**Mes billets**
 
-### Places déjà réservées (second compte)
-![Places déjà réservées (second compte)](screenshots/09-places-reservees.png)
+![Mes billets](screenshots/08-mes-billets.png)
 
-### À propos / manuel
-![À propos / manuel](screenshots/10-a-propos.png)
+**Places réservées, vues par un autre client**
 
-### Administration : films et catégories
-![Administration : films et catégories](screenshots/11-admin.png)
+![Places réservées, vues par un autre client](screenshots/09-places-reservees.png)
+
+### Administration
+
+**Films et catégories**
+
+![Films et catégories](screenshots/11-admin.png)
+
+**Ajout d’un film avec son affiche**
+
+![Ajout d’un film avec son affiche](screenshots/12-admin-affiche.png)

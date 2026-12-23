@@ -1,11 +1,11 @@
-// صفحة الحجز: اختيار التوقيت والمقاعد
+// Booking page: choose the time and the seats
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import SeatMap from '../components/SeatMap';
 import { addBooking, updateBooking } from '../features/bookings/bookingsSlice';
 
-// عند تغيير الرابط يتم إفراغ المقاعد المختارة (بفضل key)
+// When the URL changes, the selected seats are cleared (thanks to key)
 export default function Booking() {
   const { id, time } = useParams();
   const [params] = useSearchParams();
@@ -19,26 +19,26 @@ function BookingForm({ id, time, editRef }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // الحجز الذي يتم تعديله (إن وجد)
+  // The booking being edited (if any)
   const editing = bookings.find((b) => b.ref === editRef && b.user === user);
   const [selected, setSelected] = useState(editing && editing.time === time ? editing.seats : []);
 
   if (!film) return <Navigate to="/" />;
 
-  // المقاعد المحجوزة في هذه الحصة: المقعد => صاحبه
+  // Seats already booked for this session: seat => owner
   const taken = {};
   bookings
     .filter((b) => b.filmId === id && b.time === time && b !== editing)
     .forEach((b) => b.seats.forEach((s) => { taken[s] = b.user; }));
 
-  // نحذف من الاختيار أي مقعد حجزه شخص آخر
+  // Remove from the selection any seat booked by someone else
   const seats = selected.filter((s) => !taken[s]);
   const total = seats.length * film.price;
 
   const toggle = (seat) =>
     setSelected(seats.includes(seat) ? seats.filter((s) => s !== seat) : [...seats, seat]);
 
-  // تأكيد الحجز
+  // Confirm the booking
   const book = () => {
     if (!user) return navigate('/login');
     const booking = {
@@ -57,7 +57,7 @@ function BookingForm({ id, time, editRef }) {
       <div className="booking-grid">
         <SeatMap taken={taken} selected={seats} user={user} onToggle={toggle} />
 
-        {/* ملخص الحجز */}
+        {/* Booking summary */}
         <aside className="summary">
           <div>
             <span className="field-label">Séance</span>

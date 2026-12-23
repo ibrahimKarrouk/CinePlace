@@ -1,4 +1,4 @@
-// صفحة الأدمن: تسيير الأفلام والفئات
+// Admin page: film and category management
 import FilmManager from '../components/FilmManager';
 import CategoryManager from '../components/CategoryManager';
 

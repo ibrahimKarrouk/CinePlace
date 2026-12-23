@@ -1,4 +1,4 @@
-// الملف المسؤول عن Redux store وحفظ البيانات في المتصفح
+// This file handles the Redux store and saving data in the browser
 import { configureStore, createAction, combineReducers } from '@reduxjs/toolkit';
 import auth from '../features/auth/authSlice';
 import films from '../features/films/filmsSlice';
@@ -9,7 +9,7 @@ const KEY = 'cineplace';
 const SESSION = 'cineplace-user';
 const sync = createAction('sync');
 
-// قراءة البيانات المحفوظة
+// Read the saved data
 function load() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY));
@@ -22,7 +22,7 @@ function load() {
 
 const appReducer = combineReducers({ auth, films, categories, bookings });
 
-// تحديث البيانات عندما تتغير من نافذة أخرى (حساب ثاني مثلاً)
+// Refresh data when it changes in another tab (for example a second account)
 function rootReducer(state, action) {
   if (sync.match(action)) {
     const data = action.payload;
@@ -33,10 +33,14 @@ function rootReducer(state, action) {
 
 export const store = configureStore({ reducer: rootReducer, preloadedState: load() });
 
-// الحفظ بعد كل تغيير
+// Save after every change
 store.subscribe(() => {
   const { auth, films, categories, bookings } = store.getState();
-  localStorage.setItem(KEY, JSON.stringify({ users: auth.users, films, categories, bookings }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ users: auth.users, films, categories, bookings }));
+  } catch {
+    alert('Mémoire du navigateur pleine : les derniers changements ne sont pas sauvegardés.');
+  }
   if (auth.current) sessionStorage.setItem(SESSION, auth.current);
   else sessionStorage.removeItem(SESSION);
 });

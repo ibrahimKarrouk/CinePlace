@@ -1,4 +1,4 @@
-// الملف المسؤول عن خريطة المقاعد
+// This file handles the seat map
 const ROWS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const COLS = [1, 2, 3, 4, 5, 6, 7, 8];
 
@@ -13,7 +13,7 @@ export default function SeatMap({ taken, selected, user, onToggle }) {
           <span key={row} className="row-letter">{row}</span>,
           ...COLS.map((col) => {
             const seat = row + col;
-            const owner = taken[seat]; // صاحب المقعد إن كان محجوزاً
+            const owner = taken[seat]; // who booked this seat, if it is taken
             let className = selected.includes(seat) ? 'sel' : '';
             if (owner) className = owner === user ? 'own' : 'busy';
             return (
@@ -26,7 +26,7 @@ export default function SeatMap({ taken, selected, user, onToggle }) {
         ])}
       </div>
 
-      {/* مفتاح الألوان */}
+      {/* Color legend */}
       <p className="legend">
         <span><i className="key busy" />Réservé</span>
         <span><i className="key own" />Vos places</span>

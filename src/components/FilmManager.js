@@ -1,21 +1,38 @@
-// الملف المسؤول عن تسيير الأفلام من طرف الأدمن (إضافة، تعديل، حذف)
+// This file handles film management by the admin (add, edit, delete)
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addFilm, updateFilm, deleteFilm } from '../features/films/filmsSlice';
+import { getPoster } from '../utils/posters';
+import { resizeImage } from '../utils/resizeImage';
 
-const EMPTY = { title: '', category: '', price: '', times: '' };
+const EMPTY = { title: '', category: '', price: '', times: '', img: '' };
 
 export default function FilmManager() {
   const films = useSelector((state) => state.films);
   const categories = useSelector((state) => state.categories);
   const dispatch = useDispatch();
   const [form, setForm] = useState(EMPTY);
-  const [editId, setEditId] = useState(null); // null = إضافة، غير ذلك = تعديل
+  const [editId, setEditId] = useState(null); // null = adding, otherwise = editing
   const [message, setMessage] = useState('');
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  // حفظ الفيلم بعد التحقق من المعلومات
+  // This part handles the film poster upload
+  const upload = async (e) => {
+    const input = e.target;
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      const img = await resizeImage(file);
+      setForm((old) => ({ ...old, img }));
+      setMessage('');
+    } catch {
+      setMessage('Fichier non valide : choisissez une image.');
+    }
+    input.value = ''; // allows choosing the same file again
+  };
+
+  // Validate the fields then save the film
   const save = (e) => {
     e.preventDefault();
     const times = [...new Set(form.times.split(',').map((t) => t.trim()).filter(Boolean))].sort();
@@ -25,16 +42,17 @@ export default function FilmManager() {
       return;
     }
     const film = { title: form.title.trim(), category: form.category, price: Number(form.price), times };
+    if (form.img) film.img = form.img; // if no image was uploaded, the old one is kept
     dispatch(editId ? updateFilm({ ...film, id: editId }) : addFilm(film));
     setForm(EMPTY);
     setEditId(null);
     setMessage('Film enregistré.');
   };
 
-  // ملء الاستمارة بمعلومات الفيلم المراد تعديله
+  // Fill the form with the film to edit
   const edit = (film) => {
     setEditId(film.id);
-    setForm({ title: film.title, category: film.category, price: film.price, times: film.times.join(', ') });
+    setForm({ title: film.title, category: film.category, price: film.price, times: film.times.join(', '), img: film.img || '' });
     window.scrollTo(0, 0);
   };
 
@@ -50,7 +68,7 @@ export default function FilmManager() {
         <p className="meta">{films.length} films</p>
       </div>
 
-      {/* استمارة الإضافة والتعديل */}
+      {/* Add and edit form */}
       <form className="panel" onSubmit={save}>
         <div className="admin-fields">
           <div className="field af-t">
@@ -72,6 +90,16 @@ export default function FilmManager() {
             <label htmlFor="times">Horaires</label>
             <input id="times" name="times" placeholder="14:00, 20:30" value={form.times} onChange={change} />
           </div>
+          {/* Poster upload and preview */}
+          <div className="field" style={{ gridColumn: '1 / -1' }}>
+            <label htmlFor="poster">Affiche (image)</label>
+            <input id="poster" type="file" accept="image/*" onChange={upload} style={{ paddingTop: 9 }} />
+            {form.img && (
+              <div className="poster" style={{ width: 100 }}>
+                <img src={getPoster(form.img)} alt="Aperçu de l’affiche" />
+              </div>
+            )}
+          </div>
         </div>
         <div className="admin-actions">
           <button className="btn primary">Enregistrer le film</button>
@@ -79,7 +107,7 @@ export default function FilmManager() {
       </form>
       {message && <p className="msg" role="alert">{message}</p>}
 
-      {/* لائحة الأفلام */}
+      {/* Film list */}
       <div className="admin-rows">
         {films.map((film) => (
           <article key={film.id} className="admin-row">

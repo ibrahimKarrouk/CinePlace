@@ -1,4 +1,4 @@
-// الملف المسؤول عن فئات الأفلام (CRUD رقم 2)
+// This file handles film categories (CRUD 2)
 import { createSlice } from '@reduxjs/toolkit';
 
 const names = ['Science-fiction', 'Drame', 'Thriller', 'Animation', 'Comédie', 'Policier', 'Aventure'];
@@ -7,12 +7,12 @@ const categoriesSlice = createSlice({
   name: 'categories',
   initialState: names,
   reducers: {
-    // إضافة فئة
+    // Add a category
     addCategory: (state, action) => { state.push(action.payload); },
-    // تعديل اسم فئة
+    // Rename a category
     renameCategory: (state, action) =>
       state.map((c) => (c === action.payload.oldName ? action.payload.newName : c)),
-    // حذف فئة
+    // Delete a category
     deleteCategory: (state, action) => state.filter((c) => c !== action.payload),
   },
 });

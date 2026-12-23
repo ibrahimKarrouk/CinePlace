@@ -1,4 +1,4 @@
-// نقطة بداية التطبيق: تربط React بـ Redux وبالروتينغ
+// Application entry point: connects React with Redux and routing
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
@@ -7,7 +7,7 @@ import App from './App';
 import { store } from './app/store';
 import './styles/index.css';
 
-// HashRouter مناسب لـ GitHub Pages (لا يظهر خطأ 404 عند تحديث الصفحة)
+// HashRouter works with GitHub Pages (no 404 error on page refresh)
 ReactDOM.createRoot(document.getElementById('root')).render(
   <Provider store={store}>
     <HashRouter>

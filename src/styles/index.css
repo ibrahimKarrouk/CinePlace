@@ -1,4 +1,4 @@
-/* ملف التصميم: كل ألوان وأشكال الموقع (منقول كما هو من التصميم المعتمد) */
+/* Stylesheet: all colors and shapes of the site (kept as in the approved design) */
 
 *{box-sizing:border-box;margin:0}
 :root{
@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:40px;line-height:1.08}
 .meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* شريط التنقل العلوي */
+/* Top navigation bar */
 header{border-bottom:1px solid var(--hair)}
 .top{max-width:1200px;margin:0 auto;padding:0 32px;min-height:64px;display:flex;align-items:center;gap:24px}
 .brand{font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1;text-align:left;background:none;border:0;padding:4px 0;color:var(--ink);margin-right:auto}
@@ -47,7 +47,7 @@ nav .nav-cta.on::after{display:none}
 nav .nav-cta.on{border-color:var(--accent)}
 nav [hidden]{display:none}
 
-/* تخطيط الصفحات */
+/* Page layout */
 main{max-width:1200px;margin:0 auto;padding:40px 32px 64px}
 main>section{display:none}
 main>section.on{display:block}
@@ -55,7 +55,7 @@ main>section.enter{animation:rise .32s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .page-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:24px}
 
-/* الأزرار وحقول الإدخال */
+/* Buttons and input fields */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500;line-height:1;transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
 .btn:hover{background:var(--raise);border-color:rgba(125,110,92,.45)}
 .btn:active{transform:scale(.98)}
@@ -75,7 +75,7 @@ main>section.enter{animation:rise .32s var(--ease) both}
 .field input:hover,.field select:hover{border-color:rgba(125,110,92,.5)}
 .field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);background-color:var(--surface)}
 
-/* فلاتر الصفحة الرئيسية */
+/* Home page filters */
 .filters{display:grid;grid-template-columns:2.2fr 1.1fr 1.5fr 1.6fr;gap:16px;background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:20px 24px;margin-bottom:28px}
 .f-range{gap:2px}
 .f-range input[type=range]{width:100%;height:44px;padding:0;border:0;background:none;accent-color:var(--accent);cursor:pointer}
@@ -90,7 +90,7 @@ main>section.enter{animation:rise .32s var(--ease) both}
 .chip.ghost:hover{background:none;color:var(--ink)}
 #count{margin-left:auto}
 
-/* بطاقات الأفلام */
+/* Film cards */
 .films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
 .films>.empty{grid-column:1/-1}
 .empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px}
@@ -106,7 +106,7 @@ main>section.enter{animation:rise .32s var(--ease) both}
 .film .time:hover{background:var(--raise);border-color:rgba(125,110,92,.5)}
 .film .time:active{transform:scale(.97)}
 
-/* صفحة الحجز والمقاعد */
+/* Booking page and seats */
 #booking h1{font-size:clamp(32px,4vw,44px);margin-bottom:24px}
 .booking-grid{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:24px;align-items:start}
 .auditorium{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:32px 24px 24px}
@@ -144,7 +144,7 @@ main>section.enter{animation:rise .32s var(--ease) both}
 .notice:empty{display:none}
 .summary .btn.primary{width:100%}
 
-/* التذاكر */
+/* Tickets */
 #list{display:flex;flex-direction:column;gap:12px;max-width:700px}
 .ticket{--stub:132px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);background:var(--paper);color:var(--paper-ink);border:1px solid rgba(34,26,17,.1);border-radius:14px;box-shadow:var(--shadow)}
 .ticket::before,.ticket::after{content:"";position:absolute;right:calc(var(--stub) - 8px);width:16px;height:16px;border-radius:50%;background:var(--bg)}
@@ -159,19 +159,19 @@ main>section.enter{animation:rise .32s var(--ease) both}
 .qr{background:#fff;padding:6px;border-radius:8px;min-width:96px;min-height:96px;display:grid;place-items:center;line-height:1.3;font-size:10px;color:#555}
 .qr img,.qr canvas{display:block}
 
-/* صفحة الوصف */
+/* About page */
 .steps{list-style:none;max-width:660px;border-top:1px solid var(--hair);counter-reset:step}
 .steps li{counter-increment:step;display:flex;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.45}
 .steps li::before{content:counter(step,decimal-leading-zero);flex:0 0 24px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* صفحات الدخول والتسجيل */
+/* Login and register pages */
 .box{max-width:384px;margin:8px auto 0;display:flex;flex-direction:column;gap:20px;background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:32px}
 .box h1{font-size:32px}
 .form{display:flex;flex-direction:column;gap:16px}
 .hint{font-size:12px;line-height:1.55;color:var(--ink-2);background:var(--raise);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
 .box-links{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 
-/* صفحة الأدمن */
+/* Admin page */
 .panel{background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:24px;margin-bottom:16px}
 .admin-fields{display:grid;grid-template-columns:2fr 1fr .8fr 1.6fr;gap:16px}
 .admin-actions{display:flex;justify-content:flex-end;margin-top:16px}
@@ -183,7 +183,7 @@ main>section.enter{animation:rise .32s var(--ease) both}
 .admin-row-meta{margin-top:4px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .admin-row-actions{display:flex;gap:8px}
 
-/* التكيف مع الشاشات الصغيرة والهاتف */
+/* Responsive: small screens and phones */
 @media (max-width:980px){
   .films{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   .filters{grid-template-columns:1fr 1fr}
@@ -228,5 +228,5 @@ main>section.enter{animation:rise .32s var(--ease) both}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* روابط صفحة الدخول */
+/* Links on the login page */
 a.link{cursor:pointer}

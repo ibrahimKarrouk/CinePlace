@@ -1,4 +1,4 @@
-// هذا الملف مسؤول عن إنشاء حساب جديد
+// This file handles creating a new account
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -13,7 +13,7 @@ export default function Register() {
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  // الجزء المسؤول عن التحقق ثم إنشاء الحساب
+  // This part validates the fields then creates the account
   const handleSubmit = (e) => {
     e.preventDefault();
     const email = form.email.trim();

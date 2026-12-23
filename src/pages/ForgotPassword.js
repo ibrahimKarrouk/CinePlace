@@ -1,10 +1,10 @@
-// هذا الملف مسؤول عن صفحة "نسيت كلمة السر" (محاكاة فقط)
+// This file handles the "forgot password" page (simulation only)
 import { useState } from 'react';
 
 export default function ForgotPassword() {
   const [sent, setSent] = useState(false);
 
-  // لا يوجد خادم، لذلك لا يتم إرسال أي بريد حقيقي
+  // There is no server, so no real email is sent
   const handleSubmit = (e) => {
     e.preventDefault();
     setSent(true);

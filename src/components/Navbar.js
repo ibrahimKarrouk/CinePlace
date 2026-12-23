@@ -1,4 +1,4 @@
-// الملف المسؤول عن شريط التنقل العلوي
+// This file handles the top navigation bar
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ADMIN_EMAIL, logout } from '../features/auth/authSlice';
@@ -9,10 +9,10 @@ export default function Navbar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  // تلوين الزر الخاص بالصفحة الحالية
+  // Highlight the button of the current page
   const active = (...paths) => (paths.includes(pathname) ? 'on' : '');
 
-  // زر الدخول / الخروج
+  // Login / logout button
   const handleAuth = () => {
     if (current) {
       dispatch(logout());

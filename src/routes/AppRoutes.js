@@ -1,4 +1,4 @@
-// الملف المسؤول عن الروتينغ: كل رابط يعرض صفحة معينة
+// This file handles routing: each URL displays a page
 import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import AdminRoute from './AdminRoute';
@@ -14,28 +14,28 @@ import ForgotPassword from '../pages/ForgotPassword';
 export default function AppRoutes() {
   const { pathname } = useLocation();
 
-  // الصعود إلى أعلى الصفحة عند تغيير الرابط
+  // Scroll to the top when the URL changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
     <Routes>
-      {/* صفحات عامة */}
+      {/* Public pages */}
       <Route path="/" element={<Home />} />
       <Route path="/film/:id/:time" element={<Booking />} />
       <Route path="/tickets" element={<Tickets />} />
       <Route path="/about" element={<About />} />
 
-      {/* صفحات المصادقة */}
+      {/* Authentication pages */}
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/forgot" element={<ForgotPassword />} />
 
-      {/* صفحة محمية: للأدمن فقط */}
+      {/* Protected page: admin only */}
       <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
 
-      {/* أي رابط خاطئ يرجع إلى الرئيسية */}
+      {/* Any unknown URL goes back to the home page */}
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

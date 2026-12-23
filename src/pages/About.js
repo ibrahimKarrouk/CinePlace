@@ -1,4 +1,4 @@
-// صفحة الوصف ودليل الاستعمال
+// About page and user manual
 export default function About() {
   return (
     <section id="about" className="on enter">

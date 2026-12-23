@@ -1,4 +1,4 @@
-// الملف المسؤول عن شكل التذكرة مع QR code
+// This file handles the ticket layout with its QR code
 import { QRCodeCanvas } from 'qrcode.react';
 
 export default function Ticket({ booking, onEdit, onCancel }) {
@@ -10,7 +10,7 @@ export default function Ticket({ booking, onEdit, onCancel }) {
         <p className="ticket-kicker">Réf. {ref} <span className="sep">·</span> Séance {time}</p>
         <h2>{title}</h2>
         <p className="ticket-seats">{seats.length} place{seats.length > 1 ? 's' : ''} <span className="sep">·</span> {seats.join(', ')}</p>
-        {/* تعديل أو إلغاء الحجز */}
+        {/* Edit or cancel the booking */}
         <div className="admin-row-actions" style={{ marginTop: 12 }}>
           <button className="btn small" onClick={onEdit}>Modifier</button>
           <button className="btn small" onClick={onCancel}>Annuler</button>

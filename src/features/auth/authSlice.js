@@ -1,4 +1,4 @@
-// الملف المسؤول عن المصادقة: الدخول، التسجيل، الخروج
+// This file handles authentication: login, register, logout
 import { createSlice } from '@reduxjs/toolkit';
 
 export const ADMIN_EMAIL = 'admin@cine.ma';
@@ -6,16 +6,16 @@ export const ADMIN_EMAIL = 'admin@cine.ma';
 const authSlice = createSlice({
   name: 'auth',
   initialState: {
-    // الحسابات التجريبية: البريد وكلمة السر
+    // Demo accounts: email and password
     users: { 'client1@cine.ma': '1111', 'client2@cine.ma': '2222', [ADMIN_EMAIL]: 'admin123' },
-    current: null, // المستخدم المتصل حالياً
+    current: null, // the currently logged in user
   },
   reducers: {
-    // تسجيل الدخول
+    // Login
     login: (state, action) => { state.current = action.payload; },
-    // تسجيل الخروج
+    // Logout
     logout: (state) => { state.current = null; },
-    // إنشاء حساب جديد
+    // Create a new account
     register: (state, action) => { state.users[action.payload.email] = action.payload.password; },
   },
 });

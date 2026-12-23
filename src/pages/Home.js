@@ -1,4 +1,4 @@
-// الصفحة الرئيسية: الأفلام والفلاتر
+// Home page: films and filters
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import Filters from '../components/Filters';
@@ -12,15 +12,15 @@ export default function Home() {
   const [filters, setFilters] = useState(DEFAULT);
   const { q, category, max, from, to } = filters;
 
-  // هل التوقيت داخل الفترة المحددة؟
+  // Is the time inside the selected range?
   const inRange = (time) => {
     const start = from || '00:00';
     const end = to || '23:59';
-    // الفترة قد تتجاوز منتصف الليل (مثلاً من 22:00 إلى 01:00)
+    // The range can go past midnight (for example 22:00 to 01:00)
     return start <= end ? time >= start && time <= end : time >= start || time <= end;
   };
 
-  // تطبيق جميع الفلاتر
+  // Apply all the filters
   const list = films.filter((f) =>
     f.times.some(inRange) &&
     (!category || f.category === category) &&

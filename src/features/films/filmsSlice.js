@@ -1,9 +1,9 @@
-// الملف المسؤول عن الأفلام (CRUD رقم 1)
+// This file handles films (CRUD 1)
 import { createSlice } from '@reduxjs/toolkit';
 
 const film = (id, img, title, category, price, times) => ({ id, img, title, category, price, times });
 
-// الأفلام الأولية
+// Initial films
 const initialState = [
   film(1, 'orbite', 'La Dernière Orbite', 'Science-fiction', 45, ['14:00', '18:00', '21:30']),
   film(2, 'tetouan', 'Les Toits de Tétouan', 'Drame', 35, ['16:00', '20:00']),
@@ -19,12 +19,12 @@ const filmsSlice = createSlice({
   name: 'films',
   initialState,
   reducers: {
-    // إضافة فيلم
+    // Add a film
     addFilm: (state, action) => { state.push({ ...action.payload, id: Date.now() }); },
-    // تعديل فيلم
+    // Update a film
     updateFilm: (state, action) =>
       state.map((f) => (f.id === action.payload.id ? { ...f, ...action.payload } : f)),
-    // حذف فيلم
+    // Delete a film
     deleteFilm: (state, action) => state.filter((f) => f.id !== action.payload),
   },
 });

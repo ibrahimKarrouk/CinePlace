@@ -1,16 +1,16 @@
-// الملف المسؤول عن الحجوزات (CRUD رقم 3)
+// This file handles bookings (CRUD 3)
 import { createSlice } from '@reduxjs/toolkit';
 
 const bookingsSlice = createSlice({
   name: 'bookings',
   initialState: [],
   reducers: {
-    // حجز جديد
+    // New booking
     addBooking: (state, action) => { state.unshift(action.payload); },
-    // تعديل حجز (المقاعد أو التوقيت)
+    // Edit a booking (seats or time)
     updateBooking: (state, action) =>
       state.map((b) => (b.ref === action.payload.ref ? action.payload : b)),
-    // إلغاء حجز
+    // Cancel a booking
     deleteBooking: (state, action) => state.filter((b) => b.ref !== action.payload),
   },
 });

@@ -1,4 +1,4 @@
-// هذا الملف مسؤول عن تسجيل الدخول
+// This file handles user login
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
@@ -12,7 +12,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  // الجزء المسؤول عن التحقق من البريد وكلمة السر
+  // This part checks the email and password
   const handleSubmit = (e) => {
     e.preventDefault();
     const mail = email.trim();
@@ -24,7 +24,7 @@ export default function Login() {
     navigate(mail === ADMIN_EMAIL ? '/admin' : '/');
   };
 
-  // الجزء المسؤول عن شكل الاستمارة
+  // This part displays the form
   return (
     <section id="login" className="on enter">
       <div className="box">
@@ -41,7 +41,7 @@ export default function Login() {
           <button className="btn primary">Se connecter</button>
         </form>
         <p className="hint" role="alert">{error || 'Démo : client1@cine.ma / 1111, client2@cine.ma / 2222, admin@cine.ma / admin123'}</p>
-        {/* روابط التسجيل ونسيان كلمة السر */}
+        {/* Links to register and password recovery */}
         <div className="box-links">
           <Link className="link" to="/register">Créer un compte</Link>
           <Link className="link" to="/forgot">Mot de passe oublié ?</Link>
