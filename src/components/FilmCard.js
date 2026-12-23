@@ -7,9 +7,12 @@ export default function FilmCard({ film, times }) {
 
   return (
     <article className="film">
-      <div className="poster">
+      {/* Clicking the poster opens the earliest time */}
+      <button type="button" className="poster" aria-label={`Réserver ${film.title} à ${times[0]}`}
+        onClick={() => navigate(`/film/${film.id}/${times[0]}`)}
+        style={{ display: 'block', width: '100%', padding: 0, cursor: 'pointer' }}>
         <img src={getPoster(film.img)} alt={`Affiche de ${film.title}`} />
-      </div>
+      </button>
       <div className="film-info">
         <h3>{film.title}</h3>
         <p className="film-meta">{film.category}<span className="sep">·</span>{film.price} DH</p>
