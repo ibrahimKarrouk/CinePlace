@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Affiche de Minuit au port : un lampadaire ambre sur une jetée, son reflet dans l’eau noire">
+  <rect width="400" height="600" fill="#0f0c09"/>
+  <g fill="#efe3cb" opacity=".75">
+    <circle cx="42" cy="56" r="1.5"/><circle cx="96" cy="96" r="1.2"/><circle cx="170" cy="48" r="1.6"/><circle cx="232" cy="112" r="1.2"/><circle cx="288" cy="52" r="1.3"/><circle cx="368" cy="148" r="1.5"/><circle cx="146" cy="168" r="1.1"/><circle cx="46" cy="196" r="1.2"/><circle cx="386" cy="46" r="1.4"/>
+  </g>
+  <circle cx="322" cy="96" r="21" fill="#efe3cb"/>
+  <circle cx="331" cy="89" r="19" fill="#0f0c09"/>
+  <rect y="372" width="400" height="228" fill="#120e0a"/>
+  <path d="M0 372V356l28-8 20 10 36-16 30 12 44-6 46 10 52-12 44 8 58-10 42 8V372Z" fill="#19140f"/>
+  <rect y="371" width="400" height="1.5" fill="#a8432b" opacity=".5"/>
+  <defs><radialGradient id="port-glow"><stop offset="0" stop-color="#e0a043" stop-opacity=".4"/><stop offset="1" stop-color="#e0a043" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="104" cy="258" r="96" fill="url(#port-glow)"/>
+  <rect x="0" y="384" width="236" height="16" fill="#2b2016"/>
+  <rect x="0" y="382" width="236" height="3" fill="#4a331f"/>
+  <rect x="222" y="370" width="8" height="28" fill="#1b140e"/>
+  <rect x="148" y="374" width="7" height="16" fill="#1b140e"/>
+  <rect x="76" y="374" width="7" height="16" fill="#1b140e"/>
+  <rect x="84" y="250" width="4" height="136" fill="#221910"/>
+  <path d="M86 256Q96 245 104 252" fill="none" stroke="#221910" stroke-width="3" stroke-linecap="round"/>
+  <path d="M96 250H112L108 244H100Z" fill="#221910"/>
+  <circle cx="104" cy="259" r="8" fill="#e0a043"/>
+  <circle cx="104" cy="259" r="15" fill="#e0a043" opacity=".22"/>
+  <g fill="#e0a043">
+    <rect x="92" y="396" width="24" height="3" rx="1.5" opacity=".8"/>
+    <rect x="86" y="408" width="36" height="3" rx="1.5" opacity=".65"/>
+    <rect x="96" y="422" width="18" height="3" rx="1.5" opacity=".6"/>
+    <rect x="80" y="438" width="48" height="4" rx="2" opacity=".5"/>
+    <rect x="92" y="456" width="24" height="3" rx="1.5" opacity=".42"/>
+    <rect x="76" y="474" width="56" height="4" rx="2" opacity=".34"/>
+    <rect x="88" y="496" width="32" height="3" rx="1.5" opacity=".28"/>
+    <rect x="80" y="520" width="46" height="4" rx="2" opacity=".2"/>
+    <rect x="94" y="546" width="20" height="3" rx="1.5" opacity=".16"/>
+  </g>
+  <g fill="none" stroke="#a8432b" stroke-width="1.5" opacity=".18">
+    <path d="M200 430h92"/><path d="M250 462h130"/><path d="M220 500h104"/><path d="M282 538h96"/><path d="M196 566h84"/>
+  </g>
+  <path d="M256 380Q244 384 236 386" fill="none" stroke="#efe3cb" stroke-width="1.2" opacity=".28"/>
+  <rect x="311" y="318" width="2.5" height="38" fill="#241a11"/>
+  <rect x="284" y="352" width="38" height="20" rx="3" fill="#1c1611"/>
+  <path d="M256 380C268 398 342 400 360 380L352 370H264Z" fill="#1c1611"/>
+  <path d="M264 370H352" stroke="#4a331f" stroke-width="2" opacity=".7"/>
+  <circle cx="303" cy="362" r="3" fill="#e0a043" opacity=".85"/>
+</svg>

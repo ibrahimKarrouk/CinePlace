@@ -1,0 +1,37 @@
+// الملف المسؤول عن خريطة المقاعد
+const ROWS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const COLS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+export default function SeatMap({ taken, selected, user, onToggle }) {
+  return (
+    <div className="auditorium">
+      <div className="screen" />
+      <p className="screen-label">Écran</p>
+
+      <div id="seats">
+        {ROWS.map((row) => [
+          <span key={row} className="row-letter">{row}</span>,
+          ...COLS.map((col) => {
+            const seat = row + col;
+            const owner = taken[seat]; // صاحب المقعد إن كان محجوزاً
+            let className = selected.includes(seat) ? 'sel' : '';
+            if (owner) className = owner === user ? 'own' : 'busy';
+            return (
+              <button key={seat} className={className} disabled={Boolean(owner)}
+                aria-pressed={selected.includes(seat)} onClick={() => onToggle(seat)}>
+                {seat}
+              </button>
+            );
+          }),
+        ])}
+      </div>
+
+      {/* مفتاح الألوان */}
+      <p className="legend">
+        <span><i className="key busy" />Réservé</span>
+        <span><i className="key own" />Vos places</span>
+        <span><i className="key sel" />Sélection</span>
+      </p>
+    </div>
+  );
+}
