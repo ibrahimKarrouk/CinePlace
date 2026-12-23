@@ -4,6 +4,11 @@ Application de réservation de billets de cinéma : choisir un film, une séance
 
 Projet du module M204, Développer en FrontEnd (OFPPT, 2026/2027).
 
+## Auteurs
+
+- Ibrahim Karrouk
+- Mohamed Amin Zaroual
+
 ## Fonctionnalités
 
 - Connexion, inscription et mot de passe oublié (simulé)
