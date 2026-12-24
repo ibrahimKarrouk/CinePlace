@@ -8,6 +8,7 @@ Projet du module M204, Développer en FrontEnd (OFPPT, 2026/2027).
 
 - Ibrahim Karrouk
 - Mohamed Amin Zaroual
+- Oualid Toubi
 
 ## Fonctionnalités
 
@@ -29,14 +30,6 @@ npm start
 ```
 
 L’application s’ouvre sur http://localhost:3000.
-
-## Comptes de démonstration
-
-| Rôle | E-mail | Mot de passe |
-|---|---|---|
-| Client | client1@cine.ma | 1111 |
-| Client | client2@cine.ma | 2222 |
-| Administrateur | admin@cine.ma | admin123 |
 
 ## Structure
 
