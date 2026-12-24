@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import Filters from '../components/Filters';
 import FilmCard from '../components/FilmCard';
+import Hero from '../components/Hero';
 import { dayOf } from '../utils/dates';
 
 const DEFAULT = { q: '', category: '', max: 100, from: '', to: '', date: '' };
@@ -32,11 +33,12 @@ export default function Home() {
 
   return (
     <section id="home" className="on enter">
+      <Hero films={films} />
       <div className="page-head"><h1>Films de la semaine</h1></div>
       <Filters filters={filters} setFilters={setFilters} categories={categories}
         count={list.length} onReset={() => setFilters(DEFAULT)} />
       <div className="films">
-        {list.map((f) => <FilmCard key={f.id} film={f} times={f.times.filter(inRange)} date={date} />)}
+        {list.map((f, index) => <FilmCard key={f.id} film={f} index={index} times={f.times.filter(inRange)} date={date} />)}
         {list.length === 0 && <p className="empty">Aucun film ne correspond. Modifiez les filtres.</p>}
       </div>
     </section>

@@ -6,6 +6,7 @@ import { HashRouter } from 'react-router-dom';
 import App from './App';
 import { store } from './app/store';
 import './styles/index.css';
+import './styles/oualid-cinema.css';
 
 // HashRouter works with GitHub Pages (no 404 error on page refresh)
 ReactDOM.createRoot(document.getElementById('root')).render(

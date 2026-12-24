@@ -1,6 +1,6 @@
 // This file handles films (CRUD 1)
 import { createSlice } from '@reduxjs/toolkit';
-import { assignHalls } from '../../utils/halls';
+import { assignHalls, keepsAssignments } from '../../utils/halls';
 
 const film = (id, img, title, category, price, times, days = [0, 1, 2, 3, 4, 5, 6]) =>
   ({ id, img, title, category, price, times, days });
@@ -23,12 +23,12 @@ const filmsSlice = createSlice({
     addFilm: (state, action) => {
       const current = assignHalls(state).films;
       const next = assignHalls([...current, { ...action.payload, id: Date.now() }]);
-      return next.conflicts.length ? state : next.films;
+      return next.conflicts.length || !keepsAssignments(current, next.films) ? state : next.films;
     },
     updateFilm: (state, action) => {
       const current = assignHalls(state).films;
       const next = assignHalls(current.map((f) => f.id === action.payload.id ? { ...f, ...action.payload } : f));
-      return next.conflicts.length ? state : next.films;
+      return next.conflicts.length || !keepsAssignments(current, next.films) ? state : next.films;
     },
     deleteFilm: (state, action) => assignHalls(state).films.filter((f) => f.id !== action.payload),
   },

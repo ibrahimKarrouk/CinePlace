@@ -2,10 +2,10 @@
 const ROWS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const COLS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-export default function SeatMap({ taken, selected, user, onToggle }) {
+export default function SeatMap({ taken, selected, user, onToggle, poster }) {
   return (
     <div className="auditorium">
-      <div className="screen" />
+      <div className="screen">{poster && <img src={poster} alt="" />}</div><div className="beam" aria-hidden="true" />
       <p className="screen-label">Écran</p>
 
       <div id="seats">
@@ -18,7 +18,7 @@ export default function SeatMap({ taken, selected, user, onToggle }) {
             if (owner) className = owner === user ? 'own' : 'busy';
             return (
               <button key={seat} className={className} disabled={Boolean(owner)}
-                aria-pressed={selected.includes(seat)} onClick={() => onToggle(seat)}>
+                aria-label={'Place ' + seat + (owner ? ' réservée' : '')} aria-pressed={selected.includes(seat)} onClick={() => onToggle(seat)}>
                 {seat}
               </button>
             );

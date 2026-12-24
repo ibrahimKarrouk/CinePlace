@@ -3,9 +3,11 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import SeatMap from '../components/SeatMap';
+import { getPoster } from '../utils/posters';
+import { useCountUp } from '../utils/motion';
 import { addBooking, updateBooking } from '../features/bookings/bookingsSlice';
 import { dayOf, formatDate, nextDates } from '../utils/dates';
-import { hallFor } from '../utils/halls';
+import { hallFor, endTimeFor, screeningRange } from '../utils/halls';
 
 // When the URL changes, the selected seats are cleared (thanks to key)
 export default function Booking() {
@@ -54,10 +56,10 @@ function BookingForm({ id, time, date, editRef }) {
     if (!user) return navigate('/login');
     const booking = {
       ref: editing ? editing.ref : 'CP-' + Date.now().toString(36).toUpperCase(),
-      user, filmId: id, title: film.title, date, time, hall, seats, price: total,
+      user, filmId: id, title: film.title, date, time, endTime: endTimeFor(film, time), hall, seats, price: total,
     };
     dispatch(editing ? updateBooking(booking) : addBooking(booking));
-    navigate('/tickets');
+    navigate('/tickets', { state: { fresh: booking.ref } });
   };
 
   // Change the day or the time, keeping the rest in the URL
@@ -70,9 +72,9 @@ function BookingForm({ id, time, date, editRef }) {
 
   return (
     <section id="booking" className="on enter">
-      <h1>{film.title}</h1>
+      <div className="booking-head"><img src={getPoster(film.img)} alt="" style={{ viewTransitionName: 'poster' }} /><div><h1>{film.title}</h1><p className="meta">{film.category} · {film.price} DH la place</p></div></div>
       <div className="booking-grid">
-        <SeatMap taken={taken} selected={seats} user={user} onToggle={toggle} />
+        <SeatMap taken={taken} selected={seats} user={user} onToggle={toggle} poster={getPoster(film.img)} />
 
         {/* Booking summary */}
         <aside className="summary">
@@ -88,7 +90,7 @@ function BookingForm({ id, time, date, editRef }) {
             <span className="field-label">Séance</span>
             <div className="times">
               {film.times.map((t) => (
-                <button key={t} className={t === time ? 'on' : ''} onClick={() => openSession(t, date)}>{t}</button>
+                <button key={t} className={t === time ? 'on' : ''} onClick={() => openSession(t, date)}>{screeningRange(film, t)}</button>
               ))}
             </div>
           </div>
@@ -102,7 +104,7 @@ function BookingForm({ id, time, date, editRef }) {
               <span className="sum-note">
                 {seats.length ? `${seats.length} place${seats.length > 1 ? 's' : ''} × ${film.price} DH` : validDate ? 'Choisissez sur le plan' : 'Choisissez d’abord un jour'}
               </span>
-              <output className="sum-figure">{total} DH</output>
+              <Total value={total} />
             </div>
           </div>
           <button className="btn primary" disabled={!validDate || !seats.length} onClick={book}>
@@ -113,3 +115,5 @@ function BookingForm({ id, time, date, editRef }) {
     </section>
   );
 }
+
+function Total({ value }) { const amount = useCountUp(value); return <output className="sum-figure" aria-label={value + ' DH'}>{amount} DH</output>; }
