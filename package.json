@@ -5,6 +5,7 @@
   "homepage": ".",
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.7",
+    "node": "^27.0.0-alpha.0.5.0",
     "qrcode.react": "^4.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -12,13 +13,27 @@
     "react-router-dom": "^6.26.2",
     "react-scripts": "5.0.1"
   },
-  "devDependencies": { "gh-pages": "^6.1.1" },
+  "devDependencies": {
+    "gh-pages": "^6.1.1"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
-  "eslintConfig": { "extends": ["react-app"] },
-  "browserslist": { "production": [">0.2%", "not dead"], "development": ["last 1 chrome version"] }
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead"
+    ],
+    "development": [
+      "last 1 chrome version"
+    ]
+  }
 }
