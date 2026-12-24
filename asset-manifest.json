@@ -1,22 +1,22 @@
 {
   "files": {
-    "main.css": "./static/css/main.d3ccec00.css",
-    "main.js": "./static/js/main.633e9733.js",
-    "static/media/casablanca.svg": "./static/media/casablanca.67c003c7e5b9a971abf3ed4546523abb.svg",
-    "static/media/tetouan.svg": "./static/media/tetouan.f917abe3705678a11e03d7f1084a7315.svg",
-    "static/media/essaouira.svg": "./static/media/essaouira.97f473de1b88e8809f82d4175e7d8c35.svg",
-    "static/media/port.svg": "./static/media/port.2c7fefd5a9fbefc7c6cd7d5d06bd434f.svg",
-    "static/media/phare.svg": "./static/media/phare.af6e3ec40b91d4a9a93f92a86961b9d7.svg",
-    "static/media/jardin.svg": "./static/media/jardin.28861885af2e6bb1790e8cdd8b62ca6f.svg",
-    "static/media/orbite.svg": "./static/media/orbite.dfb0069c9bfa7a455da45bf2e94f840c.svg",
-    "static/media/caravane.svg": "./static/media/caravane.eca248c4a727aac888cd13e1c7b9cf57.svg",
-    "static/media/fallback.svg": "./static/media/fallback.2daccf6f4be1dc4c9f3e36c2943bb6ee.svg",
+    "main.css": "./static/css/main.81de2e8d.css",
+    "main.js": "./static/js/main.57f6feda.js",
+    "static/media/jardin.jpg": "./static/media/jardin.13221a51056663861d8f.jpg",
+    "static/media/essaouira.jpg": "./static/media/essaouira.1eb71d5e914a76137fcc.jpg",
+    "static/media/port.jpg": "./static/media/port.ccd7abbb96dd8aed89fc.jpg",
+    "static/media/phare.jpg": "./static/media/phare.0e67ced332812e530aaf.jpg",
+    "static/media/orbite.jpg": "./static/media/orbite.5ca0d373f31192a08a9e.jpg",
+    "static/media/casablanca.jpg": "./static/media/casablanca.85c5acefdf471fc13c1b.jpg",
+    "static/media/caravane.jpg": "./static/media/caravane.e2906dce839b8d3a4924.jpg",
+    "static/media/tetouan.svg": "./static/media/tetouan.fe0be8cd1c3bfb1d80d3ded04f619bf7.svg",
+    "static/media/fallback.svg": "./static/media/fallback.f05b8d2438fdf4a51c2a147656517df1.svg",
     "index.html": "./index.html",
-    "main.d3ccec00.css.map": "./static/css/main.d3ccec00.css.map",
-    "main.633e9733.js.map": "./static/js/main.633e9733.js.map"
+    "main.81de2e8d.css.map": "./static/css/main.81de2e8d.css.map",
+    "main.57f6feda.js.map": "./static/js/main.57f6feda.js.map"
   },
   "entrypoints": [
-    "static/css/main.d3ccec00.css",
-    "static/js/main.633e9733.js"
+    "static/css/main.81de2e8d.css",
+    "static/js/main.57f6feda.js"
   ]
 }
