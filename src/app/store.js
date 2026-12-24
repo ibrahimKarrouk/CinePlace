@@ -5,7 +5,7 @@ import films from '../features/films/filmsSlice';
 import categories from '../features/categories/categoriesSlice';
 import bookings from '../features/bookings/bookingsSlice';
 
-const KEY = 'cineplace';
+const KEY = 'cineplace-v2';
 const SESSION = 'cineplace-user';
 const sync = createAction('sync');
 

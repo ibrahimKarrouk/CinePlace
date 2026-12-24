@@ -1,12 +1,12 @@
 // This file handles film posters (stored in src/images)
-import orbite from '../images/orbite.svg';
+import orbite from '../images/orbite.jpg';
 import tetouan from '../images/tetouan.svg';
-import port from '../images/port.svg';
-import phare from '../images/phare.svg';
-import essaouira from '../images/essaouira.svg';
-import casablanca from '../images/casablanca.svg';
-import caravane from '../images/caravane.svg';
-import jardin from '../images/jardin.svg';
+import port from '../images/port.jpg';
+import phare from '../images/phare.jpg';
+import essaouira from '../images/essaouira.jpg';
+import casablanca from '../images/casablanca.jpg';
+import caravane from '../images/caravane.jpg';
+import jardin from '../images/jardin.jpg';
 import fallback from '../images/fallback.svg';
 
 const posters = { orbite, tetouan, port, phare, essaouira, casablanca, caravane, jardin };

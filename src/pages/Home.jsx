@@ -3,14 +3,15 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import Filters from '../components/Filters';
 import FilmCard from '../components/FilmCard';
+import { dayOf } from '../utils/dates';
 
-const DEFAULT = { q: '', category: '', max: 100, from: '', to: '' };
+const DEFAULT = { q: '', category: '', max: 100, from: '', to: '', date: '' };
 
 export default function Home() {
   const films = useSelector((state) => state.films);
   const categories = useSelector((state) => state.categories);
   const [filters, setFilters] = useState(DEFAULT);
-  const { q, category, max, from, to } = filters;
+  const { q, category, max, from, to, date } = filters;
 
   // Is the time inside the selected range?
   const inRange = (time) => {
@@ -23,6 +24,7 @@ export default function Home() {
   // Apply all the filters
   const list = films.filter((f) =>
     f.times.some(inRange) &&
+    (!date || f.days.includes(dayOf(date))) &&
     (!category || f.category === category) &&
     (max >= 100 || f.price <= max) &&
     f.title.toLowerCase().includes(q.trim().toLowerCase())
@@ -30,11 +32,11 @@ export default function Home() {
 
   return (
     <section id="home" className="on enter">
-      <div className="page-head"><h1>Séances du jour</h1></div>
+      <div className="page-head"><h1>Films de la semaine</h1></div>
       <Filters filters={filters} setFilters={setFilters} categories={categories}
         count={list.length} onReset={() => setFilters(DEFAULT)} />
       <div className="films">
-        {list.map((f) => <FilmCard key={f.id} film={f} times={f.times.filter(inRange)} />)}
+        {list.map((f) => <FilmCard key={f.id} film={f} times={f.times.filter(inRange)} date={date} />)}
         {list.length === 0 && <p className="empty">Aucun film ne correspond. Modifiez les filtres.</p>}
       </div>
     </section>

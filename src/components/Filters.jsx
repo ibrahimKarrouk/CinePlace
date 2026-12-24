@@ -1,4 +1,6 @@
 // This file handles the home page filters: name, category, price, time
+import { formatDate, nextDates } from '../utils/dates';
+
 const QUICK = [
   { label: 'Matin', from: '08:00', to: '12:00' },
   { label: 'Après-midi', from: '12:00', to: '18:00' },
@@ -11,7 +13,7 @@ const TIMES = Array.from({ length: 48 }, (_, i) =>
 );
 
 export default function Filters({ filters, setFilters, categories, count, onReset }) {
-  const { q, category, max, from, to } = filters;
+  const { q, category, max, from, to, date } = filters;
   // Change one or more filter values
   const change = (values) => setFilters({ ...filters, ...values });
 
@@ -29,6 +31,15 @@ export default function Filters({ filters, setFilters, categories, count, onRese
         <select id="cat" value={category} onChange={(e) => change({ category: e.target.value })}>
           <option value="">Toutes</option>
           {categories.map((c) => <option key={c}>{c}</option>)}
+        </select>
+      </div>
+
+      {/* Day */}
+      <div className="field">
+        <label htmlFor="day">Jour</label>
+        <select id="day" value={date} onChange={(e) => change({ date: e.target.value })}>
+          <option value="">Toute la semaine</option>
+          {nextDates().slice(0, 7).map((d) => <option key={d} value={d}>{formatDate(d)}</option>)}
         </select>
       </div>
 

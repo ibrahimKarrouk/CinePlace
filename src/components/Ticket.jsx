@@ -1,14 +1,16 @@
 // This file handles the ticket layout with its QR code
 import { QRCodeCanvas } from 'qrcode.react';
+import { formatDate } from '../utils/dates';
 
-export default function Ticket({ booking, onEdit, onCancel }) {
-  const { ref, time, title, seats, price, filmId } = booking;
+export default function Ticket({ booking, hall, onEdit, onCancel }) {
+  const { ref, date, time, title, seats, price, filmId } = booking;
 
   return (
     <article className="ticket">
       <div className="ticket-main">
-        <p className="ticket-kicker">Réf. {ref} <span className="sep">·</span> Séance {time}</p>
+        <p className="ticket-kicker">Réf. {ref} <span className="sep">·</span> {formatDate(date)} à {time}</p>
         <h2>{title}</h2>
+        {hall && <p className="ticket-seats">Salle {hall}</p>}
         <p className="ticket-seats">{seats.length} place{seats.length > 1 ? 's' : ''} <span className="sep">·</span> {seats.join(', ')}</p>
         {/* Edit or cancel the booking */}
         <div className="admin-row-actions" style={{ marginTop: 12 }}>
@@ -18,7 +20,7 @@ export default function Ticket({ booking, onEdit, onCancel }) {
       </div>
       <div className="ticket-stub">
         <div className="qr">
-          <QRCodeCanvas value={`${ref}|film:${filmId}|${time}|${seats.join(',')}|${price}DH`} size={84} level="M" />
+          <QRCodeCanvas value={`${ref}|film:${filmId}|${date}|${time}|salle:${hall || "?"}|${seats.join(',')}|${price}DH`} size={84} level="M" />
         </div>
         <span className="ticket-price">{price} DH</span>
       </div>
