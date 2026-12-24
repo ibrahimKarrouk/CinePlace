@@ -112,3 +112,7 @@ Application sans serveur : les données sont enregistrées dans le navigateur et
 **Ajout d’un film avec son affiche**
 
 ![Ajout d’un film avec son affiche](screenshots/12-admin-affiche.png)
+
+### Contact
+
+![Contact](screenshots/13-contact.png)

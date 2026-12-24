@@ -6,6 +6,7 @@ import Home from '../pages/Home';
 import Booking from '../pages/Booking';
 import Tickets from '../pages/Tickets';
 import About from '../pages/About';
+import Contact from '../pages/Contact';
 import Admin from '../pages/Admin';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
@@ -26,6 +27,7 @@ export default function AppRoutes() {
       <Route path="/film/:id/:time" element={<Booking />} />
       <Route path="/tickets" element={<Tickets />} />
       <Route path="/about" element={<About />} />
+      <Route path="/contact" element={<Contact />} />
 
       {/* Authentication pages */}
       <Route path="/login" element={<Login />} />

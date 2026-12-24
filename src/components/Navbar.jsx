@@ -30,6 +30,7 @@ export default function Navbar() {
           <button className={pathname.startsWith('/film/') ? 'on' : active('/')} onClick={() => navigate('/')}>Accueil</button>
           <button className={active('/tickets')} onClick={() => navigate('/tickets')}>Mes billets</button>
           <button className={active('/about')} onClick={() => navigate('/about')}>À propos</button>
+          <button className={active('/contact')} onClick={() => navigate('/contact')}>Contact</button>
           {current === ADMIN_EMAIL && (
             <button className={active('/admin')} onClick={() => navigate('/admin')}>Admin</button>
           )}
