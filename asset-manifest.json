@@ -1,22 +1,22 @@
 {
   "files": {
     "main.css": "./static/css/main.d3ccec00.css",
-    "main.js": "./static/js/main.eaf82fc2.js",
-    "static/media/casablanca.svg": "./static/media/casablanca.ae1bedf49299d522f6bc8836f6346f73.svg",
-    "static/media/tetouan.svg": "./static/media/tetouan.fe0be8cd1c3bfb1d80d3ded04f619bf7.svg",
-    "static/media/essaouira.svg": "./static/media/essaouira.3123b10476aea3552a30dcf2d8471e1d.svg",
-    "static/media/port.svg": "./static/media/port.df774301e0e68dd20a6381e471a22fce.svg",
-    "static/media/phare.svg": "./static/media/phare.391d6509997fd079afdfc2e9946e2c46.svg",
-    "static/media/jardin.svg": "./static/media/jardin.36ef3672df4f8483b818aa3d3f6c8dde.svg",
-    "static/media/orbite.svg": "./static/media/orbite.2773fa76c5e4d014ebce79ced2ccad42.svg",
-    "static/media/caravane.svg": "./static/media/caravane.6b3e7363b28a1cf68b8dfb04abf7af67.svg",
-    "static/media/fallback.svg": "./static/media/fallback.f05b8d2438fdf4a51c2a147656517df1.svg",
+    "main.js": "./static/js/main.633e9733.js",
+    "static/media/casablanca.svg": "./static/media/casablanca.67c003c7e5b9a971abf3ed4546523abb.svg",
+    "static/media/tetouan.svg": "./static/media/tetouan.f917abe3705678a11e03d7f1084a7315.svg",
+    "static/media/essaouira.svg": "./static/media/essaouira.97f473de1b88e8809f82d4175e7d8c35.svg",
+    "static/media/port.svg": "./static/media/port.2c7fefd5a9fbefc7c6cd7d5d06bd434f.svg",
+    "static/media/phare.svg": "./static/media/phare.af6e3ec40b91d4a9a93f92a86961b9d7.svg",
+    "static/media/jardin.svg": "./static/media/jardin.28861885af2e6bb1790e8cdd8b62ca6f.svg",
+    "static/media/orbite.svg": "./static/media/orbite.dfb0069c9bfa7a455da45bf2e94f840c.svg",
+    "static/media/caravane.svg": "./static/media/caravane.eca248c4a727aac888cd13e1c7b9cf57.svg",
+    "static/media/fallback.svg": "./static/media/fallback.2daccf6f4be1dc4c9f3e36c2943bb6ee.svg",
     "index.html": "./index.html",
     "main.d3ccec00.css.map": "./static/css/main.d3ccec00.css.map",
-    "main.eaf82fc2.js.map": "./static/js/main.eaf82fc2.js.map"
+    "main.633e9733.js.map": "./static/js/main.633e9733.js.map"
   },
   "entrypoints": [
     "static/css/main.d3ccec00.css",
-    "static/js/main.eaf82fc2.js"
+    "static/js/main.633e9733.js"
   ]
 }
