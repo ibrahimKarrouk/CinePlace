@@ -1,0 +1,5 @@
+Comptes de demonstration CinePlace
+
+Client 1 : client1@cine.ma / 1111
+Client 2 : client2@cine.ma / 2222
+Admin    : admin@cine.ma / admin123

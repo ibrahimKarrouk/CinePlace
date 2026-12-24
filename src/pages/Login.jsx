@@ -40,7 +40,7 @@ export default function Login() {
           </div>
           <button className="btn primary">Se connecter</button>
         </form>
-        <p className="hint" role="alert">{error || 'Démo : client1@cine.ma / 1111, client2@cine.ma / 2222, admin@cine.ma / admin123'}</p>
+        {error && <p className="hint" role="alert">{error}</p>}
         {/* Links to register and password recovery */}
         <div className="box-links">
           <Link className="link" to="/register">Créer un compte</Link>
