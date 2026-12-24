@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Affiche du Jardin de ma mère : un oranger en fleurs sous une arche, au-dessus d’une frise de zellige">
+  <defs>
+    <pattern id="zellige-jar" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#a8432b"/>
+      <path d="M20 3L37 20L20 37L3 20Z" fill="none" stroke="#efe3cb" stroke-width="2.5"/>
+      <circle cx="20" cy="20" r="4" fill="#e0a043"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="600" fill="#efe3cb"/>
+  <path d="M90 518V260C90 142 126 50 200 50S310 142 310 260V518" fill="none" stroke="#a8432b" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
+  <path d="M96 518V262C96 150 130 62 200 62S304 150 304 262V518Z" fill="#a8432b"/>
+  <path d="M112 518V264C112 162 142 78 200 78S288 162 288 264V518Z" fill="#e0a043"/>
+  <circle cx="238" cy="136" r="21" fill="#efe3cb"/>
+  <g fill="none" stroke="#17130f" stroke-width="2.2" stroke-linecap="round">
+    <path d="M138 156q7-7 14 0q7-7 14 0"/>
+    <path d="M170 128q5-5 10 0q5-5 10 0"/>
+  </g>
+  <path d="M188 492C190 452 180 430 162 408C184 420 196 440 200 458C204 426 218 404 240 388C222 414 214 444 212 492Z" fill="#17130f"/>
+  <g fill="#a8432b">
+    <circle cx="200" cy="282" r="34"/>
+    <circle cx="176" cy="306" r="46"/>
+    <circle cx="230" cy="332" r="40"/>
+    <circle cx="146" cy="352" r="26"/>
+    <circle cx="252" cy="376" r="24"/>
+  </g>
+  <g fill="#8a3622">
+    <circle cx="206" cy="356" r="24"/>
+    <circle cx="156" cy="382" r="18"/>
+    <circle cx="238" cy="300" r="16"/>
+  </g>
+  <g fill="none" stroke="#17130f" stroke-width="5" stroke-linecap="round">
+    <path d="M200 470C200 440 190 420 176 404"/>
+    <path d="M204 450C210 426 222 410 236 398"/>
+    <path d="M170 458C156 440 150 420 148 398"/>
+  </g>
+  <g fill="#e0a043">
+    <circle cx="166" cy="286" r="6.5"/><circle cx="198" cy="318" r="6.5"/><circle cx="226" cy="300" r="6.5"/><circle cx="246" cy="352" r="6.5"/><circle cx="172" cy="352" r="6.5"/><circle cx="208" cy="364" r="6.5"/><circle cx="156" cy="376" r="6.5"/><circle cx="234" cy="384" r="6.5"/>
+  </g>
+  <g fill="#efe3cb">
+    <circle cx="184" cy="264" r="2.4"/><circle cx="218" cy="332" r="2.4"/><circle cx="140" cy="340" r="2.2"/><circle cx="256" cy="330" r="2.2"/><circle cx="190" cy="338" r="2.2"/><circle cx="228" cy="368" r="2"/>
+  </g>
+  <path d="M118 488H282V518H118Z" fill="#8a3622"/>
+  <rect x="0" y="518" width="400" height="6" fill="#2a1c12"/>
+  <rect x="0" y="524" width="400" height="54" fill="url(#zellige-jar)"/>
+  <rect x="0" y="578" width="400" height="22" fill="#17130f"/>
+</svg>

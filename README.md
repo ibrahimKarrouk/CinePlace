@@ -1,70 +1,118 @@
-# Getting Started with Create React App
+# CinéPlace
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application de réservation de billets de cinéma : choisir un film, une séance et des places, puis recevoir un billet avec QR code.
 
-## Available Scripts
+Projet du module M204, Développer en FrontEnd (OFPPT, 2026/2027).
 
-In the project directory, you can run:
+## Auteurs
 
-### `npm start`
+- Ibrahim Karrouk
+- Mohamed Amin Zaroual
+- Oualid Toubi
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Fonctionnalités
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Connexion, inscription et mot de passe oublié (simulé)
+- Recherche par nom et filtres par catégorie, prix et horaire
+- Plan de salle : les places déjà réservées sont bloquées
+- Billets avec QR code, modification et annulation
+- Administration des films (avec affiche) et des catégories
 
-### `npm test`
+## Technologies
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+React 18, Redux Toolkit, React Router 6, qrcode.react, Create React App.
 
-### `npm run build`
+## Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+L’application s’ouvre sur http://localhost:3000 (ou sur le port défini dans `.env`, ici http://localhost:3001 car le port 3000 est déjà utilisé).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Structure
 
-### `npm run eject`
+```
+src/
+├── app/          store Redux
+├── features/     slices : auth, films, categories, bookings
+├── components/   composants réutilisables
+├── pages/        pages de l’application
+├── routes/       routage et protection de l’administration
+├── styles/       CSS
+├── utils/        affiches et redimensionnement d’image
+└── images/       affiches par défaut
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Déploiement
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run deploy
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Limites
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Application sans serveur : les données sont enregistrées dans le navigateur et l’authentification n’est pas sécurisée.
 
-## Learn More
+## Captures d’écran
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Authentification
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Connexion**
 
-### Code Splitting
+![Connexion](screenshots/01-login.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+**Erreur de connexion**
 
-### Analyzing the Bundle Size
+![Erreur de connexion](screenshots/02-login-erreur.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Inscription**
 
-### Making a Progressive Web App
+![Inscription](screenshots/03-inscription.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+**Mot de passe oublié**
 
-### Advanced Configuration
+![Mot de passe oublié](screenshots/04-mot-de-passe-oublie.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Films
 
-### Deployment
+**Accueil**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+![Accueil](screenshots/05-accueil.png)
 
-### `npm run build` fails to minify
+**Filtre par horaire**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+![Filtre par horaire](screenshots/06-filtres.png)
+
+**Manuel d’utilisation**
+
+![Manuel d’utilisation](screenshots/10-a-propos.png)
+
+### Réservation
+
+**Choix des places**
+
+![Choix des places](screenshots/07-choix-places.png)
+
+**Mes billets**
+
+![Mes billets](screenshots/08-mes-billets.png)
+
+**Places réservées, vues par un autre client**
+
+![Places réservées, vues par un autre client](screenshots/09-places-reservees.png)
+
+### Administration
+
+**Films et catégories**
+
+![Films et catégories](screenshots/11-admin.png)
+
+**Ajout d’un film avec son affiche**
+
+![Ajout d’un film avec son affiche](screenshots/12-admin-affiche.png)
+
+### Contact
+
+![Contact](screenshots/13-contact.png)
