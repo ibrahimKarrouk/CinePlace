@@ -17,6 +17,7 @@ Projet du module M204, Développer en FrontEnd (OFPPT, 2026/2027).
 - **Accueil cinématographique** — introduction facultative, films à l’affiche, transitions et effets sur les affiches. Les animations respectent la préférence de mouvement réduit.
 - **Programme** — recherche et filtres par catégorie, jour, prix et horaire.
 - **Réservation** — choix du jour, de la plage horaire et des places. La salle attribuée est affichée avant confirmation.
+- **Paiement fictif** — formulaire de démonstration avant confirmation. Aucun paiement réel ni stockage des données de carte. Les champs sont effacés à la fermeture ou à la confirmation.
 - **Billets** — QR code, salle, plage horaire, modification et annulation.
 - **Administration** — gestion des films, catégories et affiches. Les horaires se choisissent avec des listes « De » et « À ».
 - **Contact** — coordonnées avec liens téléphoniques et e-mail.
@@ -79,6 +80,8 @@ src/
 ### Réservation
 
 [![Choix de la séance, de la salle et des places](screenshots/07-choix-places.png)](screenshots/07-choix-places.png)
+
+[![Formulaire de paiement fictif](screenshots/16-paiement-fictif.png)](screenshots/16-paiement-fictif.png)
 
 [![Billet avec QR code](screenshots/08-mes-billets.png)](screenshots/08-mes-billets.png)
 

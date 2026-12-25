@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import SeatMap from '../components/SeatMap';
+import DemoPayment from '../components/DemoPayment';
 import { getPoster } from '../utils/posters';
 import { useCountUp } from '../utils/motion';
 import { addBooking, updateBooking } from '../features/bookings/bookingsSlice';
@@ -28,6 +29,7 @@ function BookingForm({ id, time, date, editRef }) {
 
   // The booking being edited (if any)
   const editing = bookings.find((b) => b.ref === editRef && b.user === user);
+  const [paymentOpen, setPaymentOpen] = useState(false);
   const [selected, setSelected] = useState(editing && editing.time === time && editing.date === date ? editing.seats : []);
 
   if (!film) return <Navigate to="/" />;
@@ -50,9 +52,16 @@ function BookingForm({ id, time, date, editRef }) {
   const toggle = (seat) =>
     validDate && setSelected(seats.includes(seat) ? seats.filter((s) => s !== seat) : [...seats, seat]);
 
+  const startCheckout = () => {
+    if (!validDate || !seats.length) return;
+    if (!user) return navigate('/login');
+    setPaymentOpen(true);
+  };
+
   // Confirm the booking
   const book = () => {
-    if (!validDate) return;
+    setPaymentOpen(false);
+    if (!validDate || !seats.length) return;
     if (!user) return navigate('/login');
     const booking = {
       ref: editing ? editing.ref : 'CP-' + Date.now().toString(36).toUpperCase(),
@@ -107,11 +116,12 @@ function BookingForm({ id, time, date, editRef }) {
               <Total value={total} />
             </div>
           </div>
-          <button className="btn primary" disabled={!validDate || !seats.length} onClick={book}>
+          <button className="btn primary" disabled={!validDate || !seats.length} onClick={editing ? book : startCheckout}>
             {editing ? 'Enregistrer la modification' : 'Réserver'}
           </button>
         </aside>
       </div>
+      {paymentOpen && <DemoPayment total={total} onCancel={() => setPaymentOpen(false)} onConfirm={book} />}
     </section>
   );
 }

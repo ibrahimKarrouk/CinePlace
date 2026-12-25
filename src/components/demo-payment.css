@@ -1,0 +1,26 @@
+.demo-payment {
+  width:min(480px,calc(100% - 28px));max-width:none;max-height:calc(100% - 28px);
+  overflow:auto;margin:auto;padding:clamp(20px,4vw,32px);
+  border:1px solid var(--line);border-radius:20px;
+  background:var(--bg);color:var(--ink);box-shadow:var(--shadow);
+}
+.demo-payment::backdrop {background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.payment-heading h2 {
+  margin-top:6px;font:400 clamp(1.6rem,4vw,2.2rem)/1.15 Georgia,serif;
+}
+.payment-note {
+  margin:14px 0 20px;padding:12px;border:1px solid var(--hair);
+  border-radius:10px;background:var(--accent-soft);color:var(--ink-2);font-size:13px;
+}
+.payment-row,.payment-actions {display:flex;gap:12px;flex-wrap:wrap}
+.payment-row > .field {flex:1 1 130px}
+.payment-total {
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-top:12px;border-top:1px solid var(--hair);color:var(--ink-2);
+}
+.payment-total strong {font-size:1.4rem;color:var(--accent)}
+.payment-actions {justify-content:flex-end}
+.payment-actions .primary {min-height:40px}
+@media(max-width:380px) {
+  .payment-actions .btn {flex:1 1 100%}
+}
