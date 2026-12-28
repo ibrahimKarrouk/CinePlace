@@ -1,7 +1,8 @@
 {
   "files": {
-    "main.css": "./static/css/main.534d84b6.css",
-    "main.js": "./static/js/main.4f8d85d9.js",
+    "main.css": "./static/css/main.4afae634.css",
+    "main.js": "./static/js/main.3730270a.js",
+    "static/js/361.94473aa1.chunk.js": "./static/js/361.94473aa1.chunk.js",
     "static/media/jardin.jpg": "./static/media/jardin.13221a51056663861d8f.jpg",
     "static/media/essaouira.jpg": "./static/media/essaouira.1eb71d5e914a76137fcc.jpg",
     "static/media/port.jpg": "./static/media/port.ccd7abbb96dd8aed89fc.jpg",
@@ -9,14 +10,15 @@
     "static/media/orbite.jpg": "./static/media/orbite.5ca0d373f31192a08a9e.jpg",
     "static/media/casablanca.jpg": "./static/media/casablanca.85c5acefdf471fc13c1b.jpg",
     "static/media/caravane.jpg": "./static/media/caravane.e2906dce839b8d3a4924.jpg",
-    "static/media/tetouan.svg": "./static/media/tetouan.fe0be8cd1c3bfb1d80d3ded04f619bf7.svg",
-    "static/media/fallback.svg": "./static/media/fallback.f05b8d2438fdf4a51c2a147656517df1.svg",
+    "static/media/tetouan.svg": "./static/media/tetouan.f917abe3705678a11e03d7f1084a7315.svg",
+    "static/media/fallback.svg": "./static/media/fallback.2daccf6f4be1dc4c9f3e36c2943bb6ee.svg",
     "index.html": "./index.html",
-    "main.534d84b6.css.map": "./static/css/main.534d84b6.css.map",
-    "main.4f8d85d9.js.map": "./static/js/main.4f8d85d9.js.map"
+    "main.4afae634.css.map": "./static/css/main.4afae634.css.map",
+    "main.3730270a.js.map": "./static/js/main.3730270a.js.map",
+    "361.94473aa1.chunk.js.map": "./static/js/361.94473aa1.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.534d84b6.css",
-    "static/js/main.4f8d85d9.js"
+    "static/css/main.4afae634.css",
+    "static/js/main.3730270a.js"
   ]
 }
