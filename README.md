@@ -6,6 +6,16 @@ Projet du module M204, Développer en FrontEnd (OFPPT, 2026/2027).
 
 ![Accueil CinéPlace, présentation cinématographique](screenshots/05-accueil.png)
 
+## Guichet et contrôle
+
+Le rang A coûte 15 DH de plus par place. Seul le guichet peut vendre les cinq dernières places, le jour de la séance. Dans l’espace administrateur, ouvrez « Guichet et films », puis « Guichet » sur le film. Sélectionnez les places et saisissez le nom du spectateur. Survolez ou touchez une place occupée pour lire le billet.
+
+Dans « Billets et comptes », recherchez une référence, importez une image ou scannez le QR. Une validation couvre toutes les places du billet. Si le client a choisi la protection par CIN, vérifiez sa pièce et saisissez son numéro. Le billet et le QR ne contiennent pas ce numéro.
+
+Le délai de remboursement est de 48 h après achat, réduit à 2 h si la séance commence dans les 24 h. Il prend fin au début de la séance ou dès validation. Un échange à prix égal ne prolonge jamais le délai.
+
+Cette démo utilise l’heure et le stockage du navigateur. Pour tester les deux rôles, utilisez le même profil sur le même appareil. Utilisez des données fictives. Aucun serveur ne synchronise les ventes entre appareils. Lancez les tests avec `npm test`.
+
 ## Auteurs
 
 - Ibrahim Karrouk
@@ -17,7 +27,7 @@ Projet du module M204, Développer en FrontEnd (OFPPT, 2026/2027).
 - **Accueil cinématographique** — introduction facultative, films à l’affiche, transitions et effets sur les affiches. Les animations respectent la préférence de mouvement réduit.
 - **Programme** — recherche et filtres par catégorie, jour, prix et horaire.
 - **Réservation** — choix du jour, de la plage horaire et des places. La salle attribuée est affichée avant confirmation.
-- **Paiement fictif** — formulaire de démonstration avant confirmation. Aucun paiement réel ni stockage des données de carte. Les champs sont effacés à la fermeture ou à la confirmation.
+- **Paiement fictif** — formulaire de démonstration avant confirmation. Aucun paiement réel ni stockage des données de carte. Le nom et une empreinte facultative de la CIN fictive restent associés au billet.
 - **Billets** — QR code, salle, plage horaire, modification et annulation.
 - **Administration** — gestion des films, catégories et affiches. Les horaires se choisissent avec des listes « De » et « À ».
 - **Contact** — coordonnées avec liens téléphoniques et e-mail.

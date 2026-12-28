@@ -14,7 +14,7 @@ function load() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY));
     if (!data) return undefined;
-    return { ...data, auth: { users: data.users, current: sessionStorage.getItem(SESSION) } };
+    return { films: data.films, categories: data.categories, bookings: data.bookings, auth: { users: data.users, current: sessionStorage.getItem(SESSION) } };
   } catch {
     return undefined;
   }

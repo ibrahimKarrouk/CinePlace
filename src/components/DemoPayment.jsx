@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import './demo-payment.css';
+import { cinProof, reference, refundPolicy } from '../utils/tickets';
 
 const EMPTY = { holder: '', number: '', expiry: '', code: '' };
 
 export default function DemoPayment({ total, onCancel, onConfirm }) {
+  const [protect, setProtect] = useState(false);
+  const [pending, setPending] = useState(false);
   const dialog = useRef(null);
   const [fields, setFields] = useState(EMPTY);
 
@@ -21,11 +24,19 @@ export default function DemoPayment({ total, onCancel, onConfirm }) {
     setFields(EMPTY);
     onCancel();
   };
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
-    // Demo only. Card details never leave this component.
-    setFields(EMPTY);
-    onConfirm();
+    if (pending || !fields.holder.trim()) return;
+    setPending(true);
+    try {
+      const ref = reference();
+      const cin = protect ? await cinProof(fields.cin, ref) : null;
+      if (dialog.current?.open) onConfirm({ ref, name: fields.holder, cin });
+    } catch {
+      alert('Impossible de préparer le billet. Réessayez en HTTPS.');
+    } finally {
+      setPending(false);
+    }
   };
 
   return (
@@ -36,13 +47,13 @@ export default function DemoPayment({ total, onCancel, onConfirm }) {
       </div>
       <p className="payment-note" id="payment-note">
         Saisissez des données fictives. Aucun paiement réel n’est effectué.
-        Les informations saisies sont effacées après confirmation ou fermeture.
+        Seuls le nom et, si vous le souhaitez, une empreinte de la CIN sont conservés avec le billet.
       </p>
       <form className="form" onSubmit={submit} autoComplete="off" aria-describedby="payment-note">
         <div className="field">
-          <label htmlFor="demo-holder">Nom du titulaire</label>
+          <label htmlFor="demo-holder">Nom du spectateur</label>
           <input id="demo-holder" name="holder" value={fields.holder} onChange={change}
-            placeholder="Ex. Nom de démonstration" autoComplete="off" required autoFocus />
+            placeholder="Ex. Nom de démonstration" autoComplete="off" required pattern=".*\S.*" maxLength={80} autoFocus />
         </div>
         <div className="field">
           <label htmlFor="demo-number">Numéro de carte</label>
@@ -61,10 +72,22 @@ export default function DemoPayment({ total, onCancel, onConfirm }) {
               placeholder="Code fictif" autoComplete="off" inputMode="numeric" minLength={3} maxLength={3} required />
           </div>
         </div>
+        <label className="protect">
+          <input type="checkbox" checked={protect} onChange={e => {
+            setProtect(e.target.checked);
+            if (e.target.checked) alert('Vous devrez présenter cette CIN à l’entrée du cinéma.');
+          }} /> Protéger ce billet avec une CIN (facultatif)
+        </label>
+        {protect && <div className="field">
+          <label htmlFor="cin">CIN fictive à présenter à l’entrée</label>
+          <input id="cin" name="cin" required pattern="[A-Za-z0-9]{4,16}" maxLength={16}
+            placeholder="Ex. AB123456" onChange={change} value={fields.cin || ''} />
+        </div>}
+        <p className="policy">{refundPolicy}</p>
         <p className="payment-total">Total <strong>{total} DH</strong></p>
         <div className="payment-actions">
           <button type="button" className="btn" onClick={cancel}>Retour</button>
-          <button type="submit" className="btn primary">Continuer et réserver</button>
+          <button type="submit" disabled={pending} className="btn primary">Continuer et réserver</button>
         </div>
       </form>
     </dialog>

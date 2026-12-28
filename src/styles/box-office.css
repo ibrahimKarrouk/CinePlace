@@ -1,0 +1,80 @@
+.admin-row-actions, .lookup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#admin > .admin-row-actions { margin-bottom: 30px; }
+.lookup { align-items: flex-end; }
+.lookup .field { flex: 1 1 240px; min-width: 0; }
+.upload { position: relative; overflow: hidden; cursor: pointer; }
+.upload input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.upload:focus-within { outline: 2px solid var(--accent); }
+.scanner { display: block; margin: 16px auto; width: min(100%, 460px); border-radius: 12px; }
+.desk { scroll-margin-top: 100px; overflow-wrap: anywhere; }
+.desk .panel { display: grid; gap: 16px; }
+.desk .form { padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.6; }
+.desk .form strong, .seat-info strong { color: var(--accent); }
+.desk .form button { justify-self: start; align-self: start; }
+.desk details { border-bottom: 1px solid var(--line); }
+.desk summary { padding: 18px 0; cursor: pointer; }
+.desk > .field { margin-bottom: 12px; }
+.record {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: left;
+  margin-bottom: 10px;
+}
+.record:hover, .record:focus-visible { border-color: var(--accent); }
+.policy, .seat-info { line-height: 1.55; font-size: 13px; color: var(--ink-2); }
+.seat-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  background: var(--accent-soft);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.seat-info.inspecting {
+  position: absolute;
+  inset: 10px 12px auto;
+  margin: 0;
+  min-height: 146px;
+  background: #1e171c;
+  border: 1px solid var(--line);
+  text-align: left;
+  pointer-events: none;
+}
+.seat-info.inspecting div { flex: 1; min-width: 0; }
+.key.vip { border: 1px solid var(--accent); }
+.seat-info canvas { flex-shrink: 0; }
+#seats button.vip, .key.vip { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+#seats button.busy:enabled { cursor: help; border-style: dashed; text-decoration: line-through; color: var(--muted); }
+.protect { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.protect input { accent-color: var(--accent); width: 18px; height: 18px; }
+.ticket-main { overflow-wrap: anywhere; }
+.ticket .admin-row-actions { margin-top: 14px; }
+.ticket .btn { color: var(--paper-ink); background: transparent; border: 1px solid var(--paper-mut); }
+.ticket .btn:hover { background: var(--accent); }
+.ticket .qr canvas { width: 84px !important; height: 84px !important; }
+.ticket .qr { padding: 0; min-width: 0; min-height: 0; }
+@media (max-width: 720px) {
+  .record { grid-template-columns: 1fr; }
+  .seat-info.inspecting { font-size: 12px; gap: 10px; padding: 8px; }
+  .seat-info canvas { width: 86px !important; height: 86px !important; }
+  .ticket-main { padding: 14px; }
+  .ticket .btn { padding: 8px 10px; }
+  .desk .panel { padding: 14px; }
+  .desk .field input { min-width: 0; width: 100%; }
+}

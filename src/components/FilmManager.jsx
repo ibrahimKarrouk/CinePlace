@@ -1,5 +1,6 @@
 // This file handles film management by the admin (add, edit, delete)
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { addFilm, updateFilm, deleteFilm } from '../features/films/filmsSlice';
 import { getPoster } from '../utils/posters';
@@ -14,7 +15,7 @@ const EMPTY = { title: '', category: '', price: '', times: [], endTimes: {}, img
 
 export default function FilmManager() {
   const films = useSelector((state) => state.films);
-  const bookings = useSelector((state) => state.bookings);
+  const bookings = useSelector((state) => state.bookings).filter(b => !b.refundedAt);
   const categories = useSelector((state) => state.categories);
   const dispatch = useDispatch();
   const [form, setForm] = useState(EMPTY);
@@ -201,6 +202,7 @@ export default function FilmManager() {
               <p className="admin-row-meta">{film.category} · {film.price} DH · {film.times.map((t) => screeningRange(film, t)).join(', ')} · {film.days.map((d) => DAY_NAMES[d]).join(', ')}</p>
             </div>
             <div className="admin-row-actions">
+              <Link className="btn small" to={'/film/' + film.id + '/' + film.times[0]}>Guichet</Link>
               <button className="btn small" onClick={() => edit(film)}>Modifier</button>
               <button className="btn small" onClick={() => remove(film.id)}>Supprimer</button>
             </div>
